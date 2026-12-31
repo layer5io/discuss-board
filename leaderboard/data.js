@@ -34,9 +34,14 @@ function resetAtMidnight() {
   let midnight = night.getTime() - now.getTime();
   console.log(midnight);
 
-  setInterval(async function () {
-    await saveUserData(); // This function is called at midnight.
-    resetAtMidnight(); // Then, reset again next midnight.
+  setTimeout(async function () {
+    try {
+      await saveUserData(); // This function is called at midnight.
+    } catch (err) {
+      console.error("Failed to save user data at midnight:", err);
+    } finally {
+      resetAtMidnight(); // Then, reset again next midnight.
+    }
   }, midnight);
 }
 
